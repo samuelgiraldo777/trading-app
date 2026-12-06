@@ -7,21 +7,45 @@
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<h1>Mi diario de <span>trading</span></h1>
-<a class="volver" href="index.html" id="volver">Cambiar de usuario</a>
-<div class="contenedor">
-  <div class="caja">
+<header class="top">
+  <a class="volver" href="index.html" id="volver">Cambiar de usuario</a>
+  <h1>Diario de <span>trading</span></h1>
+  <p class="sub" id="quien"></p>
+</header>
+
+<nav class="tabs">
+  <button class="tab activa" id="tabDiario">Diario</button>
+  <button class="tab" id="tabStats">Estadísticas</button>
+</nav>
+
+<div class="cuentas" id="cuentas"></div>
+
+<main class="contenedor" id="vistaDiario">
+  <section class="caja">
     <div class="cab"><button id="ant">&lt;</button><h2 id="titMes"></h2><button id="sig">&gt;</button></div>
     <div class="semana"><div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div></div>
     <div class="dias" id="dias"></div>
-  </div>
-  <div class="caja">
+  </section>
+  <section class="caja">
     <h2 id="titDia"></h2>
     <div class="zona" id="zona">Arrastra tus capturas aquí o pega una con Ctrl + V<br><button type="button" class="btn-subir" id="btnSubir">Subir captura</button></div>
     <input type="file" id="archivo" accept="image/*" multiple hidden>
     <div id="entradas"></div>
+  </section>
+</main>
+
+<section class="stats" id="vistaStats" hidden>
+  <div class="caja">
+    <div class="cab"><button id="antS">&lt;</button><h2 id="titStats"></h2><button id="sigS">&gt;</button></div>
+    <div class="periodos">
+      <button class="per activa" data-p="dia">Día</button>
+      <button class="per" data-p="semana">Semana</button>
+      <button class="per" data-p="mes">Mes</button>
+      <button class="per" data-p="anio">Año</button>
+    </div>
+    <div id="tarjetas"></div>
   </div>
-</div>
+</section>
+
 <script src="script.js"></script>
 </body>
-</html>
